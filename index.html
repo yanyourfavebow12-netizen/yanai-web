@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b10"><meta name="description" content="yanAi — your personal AI assistant">
+  <title>yanAi — AI Assistant</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status"></div>
+  <main id="authView" class="auth-shell">
+    <section class="auth-art">
+      <div class="brand"><div class="brand-mark">y<span>.</span></div><span>yanAi</span></div>
+      <div class="art-copy"><div class="eyebrow"><i></i> YOUR AI, YOUR SPACE</div><h1>Think beyond.<br><span>Create more.</span></h1><p>Teman berpikir digital yang siap membantu ide, karya, dan aktivitasmu.</p></div>
+      <div class="orb orb-one"></div><div class="orb orb-two"></div><div class="art-bottom">INTELLIGENCE, SIMPLIFIED <span>© 2026 yanAi</span></div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="mobile-brand brand"><div class="brand-mark">y<span>.</span></div><span>yanAi</span></div>
+        <div class="auth-heading"><div class="eyebrow">WELCOME TO YANAI</div><h2 id="authTitle">Welcome back</h2><p id="authSubtitle">Masuk untuk melanjutkan percakapanmu.</p></div>
+        <form id="authForm">
+          <label id="nameField" class="field hidden">Nama lengkap<input id="nameInput" type="text" autocomplete="name" placeholder="Nama kamu"></label>
+          <label class="field">Email address<div class="input-wrap"><span>✉</span><input id="emailInput" type="email" autocomplete="email" placeholder="nama@email.com" required></div></label>
+          <label class="field">Password<div class="input-wrap"><span>⌑</span><input id="passwordInput" type="password" autocomplete="current-password" placeholder="Minimal 8 karakter" minlength="8" required><button type="button" class="eye" id="togglePassword" aria-label="Tampilkan password">◉</button></div></label>
+          <button class="primary-btn auth-submit" id="authSubmit" type="submit">Sign in <span>↗</span></button>
+        </form>
+        <p class="switch-auth"><span id="switchText">Belum punya akun?</span> <button id="switchMode" type="button">Daftar sekarang</button></p>
+        <p class="auth-legal">Dengan melanjutkan, kamu menyetujui ketentuan penggunaan yanAi.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-top"><div class="brand"><div class="brand-mark">y<span>.</span></div><span>yanAi</span></div><button class="icon-btn close-side" id="closeSidebar" aria-label="Tutup menu">×</button></div>
+      <button id="newChat" class="new-chat"><span>＋</span> New conversation <kbd>⌘ K</kbd></button>
+      <div class="side-label">MENU</div>
+      <nav class="nav-list"><button class="nav-item active" data-page="chat"><span class="nav-icon">◈</span> AI Chat <span class="nav-dot"></span></button><button class="nav-item" data-page="dashboard"><span class="nav-icon">▦</span> Dashboard</button><button class="nav-item" data-page="developer"><span class="nav-icon">⌘</span> Developer</button></nav>
+      <div class="side-label history-label">RECENT CHATS</div><div id="historyList" class="history-list"><div class="history-empty">Percakapanmu akan muncul di sini.</div></div>
+      <div class="side-spacer"></div>
+      <div class="plan-card"><div class="plan-icon">✦</div><div><strong>yanAi Assistant</strong><small>Powered by Gemini</small></div><span class="status-pill">LIVE</span></div>
+      <button class="profile" id="profileButton"><div class="avatar" id="avatarInitial">Y</div><div class="profile-info"><strong id="profileName">User</strong><small id="profileEmail">user@email.com</small></div><span class="more">···</span></button>
+      <button class="logout-link" id="logoutButton">↪ <span>Keluar akun</span></button>
+    </aside>
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+    <section class="main-area">
+      <header class="topbar"><button class="icon-btn menu-btn" id="openSidebar" aria-label="Buka menu">☰</button><div class="breadcrumb">Workspace <span>/</span> <strong id="pageCrumb">AI Chat</strong></div><div class="top-right"><span class="secure-label"><i></i> Secure session</span><div class="top-avatar" id="topAvatar">Y</div></div></header>
+      <section id="chatPage" class="page chat-page"><div id="welcomeState" class="welcome-state"><div class="welcome-mark"><span>y</span><i>✦</i></div><div class="eyebrow">YOUR PERSONAL AI ASSISTANT</div><h1>What can I help<br>you <span>create today?</span></h1><p>Tanyakan apa saja. Mulai dari ide sederhana sampai hal yang kompleks.</p><div class="suggestions"><button class="suggestion" data-prompt="Bantu aku membuat ide project kreatif."><span>✧</span><strong>Brainstorm ideas</strong><small>Temukan ide baru</small></button><button class="suggestion" data-prompt="Jelaskan konsep teknologi yang menarik dengan bahasa sederhana."><span>⌘</span><strong>Learn something</strong><small>Pelajari hal baru</small></button><button class="suggestion" data-prompt="Bantu aku menulis sesuatu yang menarik."><span>✎</span><strong>Write anything</strong><small>Mulai sebuah tulisan</small></button></div></div><div id="messages" class="messages hidden"></div><div class="composer-wrap"><form id="chatForm" class="composer"><textarea id="chatInput" rows="1" placeholder="Message yanAi..." aria-label="Pesan untuk yanAi"></textarea><div class="composer-bottom"><span><i class="sparkle">✦</i> yanAi can make mistakes. Check important info.</span><button class="send-btn" type="submit" aria-label="Kirim pesan">↑</button></div></form></div></section>
+      <section id="dashboardPage" class="page content-page hidden"><div class="page-intro"><div><div class="eyebrow">OVERVIEW</div><h1>Your workspace.</h1><p>Selamat datang kembali, <strong id="welcomeName">there</strong>. Siap untuk mulai?</p></div><button class="primary-btn compact" id="dashboardNewChat">＋ New chat</button></div><div class="stats-grid"><article class="stat-card"><span class="stat-icon">◈</span><small>AI ASSISTANT</small><strong>Gemini</strong><em>Model terhubung melalui server</em></article><article class="stat-card"><span class="stat-icon">◷</span><small>ACCOUNT STATUS</small><strong>Active</strong><em>Akun yanAi kamu aktif</em></article><article class="stat-card"><span class="stat-icon">✦</span><small>WORKSPACE</small><strong>Personal</strong><em>Ruang kerja pribadi kamu</em></article></div><div class="dashboard-lower"><article class="panel-card"><div class="panel-head"><div><h3>Quick start</h3><p>Mulai sesuatu yang baru.</p></div><span>✧</span></div><button class="quick-row" data-quick="Bantu aku menyusun rencana belajar yang efektif."><span>▤</span><div><strong>Plan something</strong><small>Buat rencana dan susun prioritas</small></div><b>↗</b></button><button class="quick-row" data-quick="Bantu aku memahami topik yang sedang kupelajari."><span>⌘</span><div><strong>Explore a topic</strong><small>Pelajari hal baru bersama AI</small></div><b>↗</b></button><button class="quick-row" data-quick="Bantu aku mencari solusi untuk sebuah masalah."><span>⌁</span><div><strong>Solve a problem</strong><small>Uraikan masalah langkah demi langkah</small></div><b>↗</b></button></article><article class="panel-card account-card"><div class="panel-head"><div><h3>Account</h3><p>Informasi profil kamu.</p></div><span>◎</span></div><div class="account-avatar" id="accountAvatar">Y</div><h3 id="accountName">User</h3><p id="accountEmail">user@email.com</p><div class="account-divider"></div><div class="account-detail"><span>Member since</span><strong id="memberSince">Today</strong></div><div class="account-detail"><span>Plan</span><strong>Personal</strong></div></article></div></section>
+      <section id="developerPage" class="page content-page hidden"><div class="page-intro"><div><div class="eyebrow">BUILT WITH PURPOSE</div><h1>Meet the developer.</h1><p>Di balik pengalaman yanAi.</p></div><span class="developer-badge">DEVELOPER SPACE</span></div><article class="developer-hero"><div class="developer-symbol">y<span>.</span></div><div><div class="eyebrow">FOUNDER & DEVELOPER</div><h2>yanAi Developer</h2><p>Membangun pengalaman AI yang simpel, modern, dan mudah digunakan. yanAi dirancang sebagai ruang untuk bertanya, belajar, dan berkreasi.</p><div class="developer-tags"><span>Product design</span><span>Web development</span><span>AI integration</span></div></div></article><div class="developer-grid"><article class="panel-card"><span class="stat-icon">⌘</span><h3>Our mission</h3><p>Membuat teknologi AI terasa lebih dekat dan mudah diakses untuk membantu aktivitas sehari-hari.</p></article><article class="panel-card"><span class="stat-icon">✦</span><h3>Technology</h3><p>Antarmuka web responsif, backend Node.js, dan integrasi Google Gemini API di sisi server.</p></article></div><p class="developer-note">Ingin mencantumkan nama atau tautan sosial developer? Ubah bagian developer di <code>public/index.html</code>.</p></section>
+      <footer class="app-footer">© 2026 yanAi <span>Made for curious minds.</span></footer>
+    </section>
+  </div>
+  <script src="/app.js"></script>
+</body></html>
